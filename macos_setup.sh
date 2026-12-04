@@ -220,6 +220,7 @@ brew_cask_to_install=(
     'visual-studio-code'    # text editor
     'whatsapp'
     'xquartz'
+    'microsoft-outlook'
     'zoom'                  # video conferencing
 )
 
