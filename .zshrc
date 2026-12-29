@@ -242,6 +242,9 @@ milton() {
   '
 }
 
+# Initialize beaker aliases
+alias ai2="ssh ai2"
+alias s6ui="/Users/dhei/tmp/s6ui/s6ui" # (Jake P's AWS tool)
 ai2sock() {
     ssh -f -N -D 127.0.0.1:1080 ai2
     echo "Go to Wifi -> Details -> Proxies. Turn on SOCKS proxy. Set Server to '127.0.0.1' and Port to '1080'"
@@ -251,22 +254,8 @@ ai2sock() {
 # Stanford devtools
 alias sc='ssh sc'
 alias it='ssh interact'
-itcursorhome() { # 50GB home directory
-  local dir="/sailhome/dhei"
-  if [[ -n "$1" ]]; then
-    [[ "$1" == /* ]] && dir="$1" || dir="$dir/$1"
-  fi
-  cursor --remote ssh-remote+interact "$dir"
-}
 itcursor() { # 50GB code directory (projects live here!)
-  local dir="/nlp/u/dhei"
-  if [[ -n "$1" ]]; then
-    [[ "$1" == /* ]] && dir="$1" || dir="$dir/$1"
-  fi
-  cursor --remote ssh-remote+interact "$dir"
-}
-itcursordata() { # 2TB data directory
-  local dir="/nlp/scr/dhei"
+  local dir="/sailhome/dhei"
   if [[ -n "$1" ]]; then
     [[ "$1" == /* ]] && dir="$1" || dir="$dir/$1"
   fi

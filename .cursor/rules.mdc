@@ -35,6 +35,8 @@ If you write a large amount of code (like the first query for a codebase), pleas
 
 === stanford compute ====
 
+- if you are running locally, you can access the Stanford cluster through `ssh interact`, which will proxy through `scdt`. See `~/.config/ssh` for more details.
+
 - you are likely running on the stanford supercomputer (sc.stanford.edu or similar)
 - by default, please ensure your code can run on ANY hardware
     - A100, H100, H200, L40S, 3090, A5000, A6000, RTX 6000 Ada, Titan
@@ -55,9 +57,23 @@ reference guide to partitions / gpu types:
 
 === stanford storage ===
 
-- i have three folders:
-    - `/sailhome/dhei` - 20GB home dir
-    - `/nlp/u/dhei` - 50GB data dir (backed-up), for project code, venvs, etc.
-    - `/nlp/scr/dhei` - 2TB data dir (symlinked to `/juice5b/scr5b/dhei`)
+- I have three locations for storage:
+    - `/sailhome/dhei` (20GB) - Home dir - for .bashrc, admin tools
+        - Same as `/afs/cs.stanford.edu/u/dhei`
+        - Same as `~`
+        - Refrain from using this storage if at all possible.
+    - `/nlp/u/dhei` - 50GB code dir (backed-up) - for project code, venvs, etc.
+        - Same as `/juice5b/u/dhei`
+        - Same as `~/code`
+        - Do not put checkpoints or (large) datasets here
+    - `/nlp/scr/dhei` - 2T data dir
+        - Same as `/juice5b/scr5b/dhei`
+        - Same as `~/data`
 - please ensure your jobs will not fail due to storage requirements on `/nlp/scr/dhei`. often, you can clear data from old or unneded runs. 
 - if there's old data that you aren't confident can be deleted, you can upload to a HuggingFace collection (https://huggingface.co/davidheineman/collections), then delete the data. HF collections have 10TB of space.
+    - please default to *public* datasets, since the quota is much higher.
+
+=== wandb ====
+
+- Typically, I want you to manage your training run results on wandb: 
+    - https://forge.coreweave.com/wandb/david-heineman
