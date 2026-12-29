@@ -1,0 +1,100 @@
+---
+alwaysApply: true
+---
+
+There are two types of plots: development plots (default) and presentation plots (when we want to write-up results)
+
+### Development plot rules
+
+- plots should be matplot style
+- only add random subtext at bottom or in subtitle if absolutely necessary
+- have minimalist xlabel and ylabel
+- if the x-axis is in 1000s, use "K" notation, like "10K"
+- save in .png with 300 dpi, do not save in .pdf or .svg unless asked
+- plotting scripts should go in a .plotting/ folder, and saved data (e.g. from wandb) should go in a .cache/ folder
+- subplots should generally be on the smaller side so it's easier to see the text
+- remove legend titles unless necessary
+- generally I dont want pinned xlim and ylim (e.g. I generally dont want [0, 1])
+
+### Presentation plot rules
+
+- Render all plots at 300 DPI
+- Render all PNGs with no background
+- Please add a white square as the background within the actual plotting area, so that plot area has a white background
+- Please ensure all subplots have a full black line border around the entire plot
+- Please use Google Sans (https://fonts.google.com/specimen/Google+Sans) for all fonts
+- Please standardize the fontsizes for all figures
+- Please use consistent xlabels and ylabels
+
+### Paper figure rules
+
+- Save in .png and .svg
+
+### Sizing guide
+
+- title text: 12pt
+- xlabel: 11pt
+- xticklabels: 9pt
+- yticklabels: 9pt
+- text within plot: 5pt
+- square subplot sizes: 640 × 640 px
+- rectangle subplot sizes: 1200 × 640 px
+	- if there are >4 subplots: 840 × 448 px
+- legend: 9pt
+	- outside of plot: default to right side, only use multicol if necessary
+	- within plot: default to have all subplots place legends in the same place (e.g. all bottom right).
+		- have legend be within a box
+- points: s=6
+	- lines should not have points by default, however if there are <16 datapoints for that line, it should have points
+- xlabel and ylabels lowercase by default
+	- acronyms (e.g. ID, OOD, BPB) and names (KloBlocks) should be capitalized
+- no gridlines by default
+- method coloring should be consistent:
+    - math-related lines are a red color
+    - code-related lines are a blue color
+    - web-related lines are a green color
+    - chat-related lines are a purple color
+    - vanilla RL / GRPO should be a blue color
+    - MOPD should be an orange color
+
+### [Color guide 1](https://identity.stanford.edu/design-elements/color/accent-colors)
+- lines: Cardinal (#B83A4B), Lagunita (#007C92), Poppy (#E98300), Plum (#620059)
+- scatter: Cool Grey (#53565A); highlights in Cardinal (#B83A4B)
+- colorbar 1: Fog (#DAD7CB) → Sky (#4298B5) → Lagunita (#007C92) → Palo Alto (#175E54)
+- colorbar 2: Cardinal (#B83A4B) → off-white (#FAFAF8) → Lagunita (#007C92), centered at zero
+- colorbar 3: Olive (#8F993E) → Lagunita (#007C92)
+- red vs. green: Cardinal (#B83A4B) vs. Palo Alto (#175E54)
+
+### [Color guide 2](https://identity.stanford.edu/design-elements/color/accent-colors)
+
+- lines: Cardinal (#C94F60), Lagunita (#3295B2), Poppy (#E9A23B), Lavender (#9873B9), Sage (#64A68A), Cornflower (#6484CC), Coral (#E58C79), Olive (#A3AB59), Rose (#CE84AF), Slate (#8493A5)
+- scatter: Grey (#92979D); highlights in Cardinal (#C94F60)
+- colorbar 1: Fog (#F1F0EA) → Light Sky (#ACD7DF) → Sky (#61B3CB) → Lagunita (#3295B2) → Teal (#398E83)
+- colorbar 2: Cardinal (#C94F60) → Rose (#E9ACB4) → Off-white (#FAFAF8) → Light Blue (#A5D3DE) → Lagunita (#3295B2), centered at zero
+- colorbar 3: Olive (#A3AB59) → Lagunita (#3295B2)
+- red vs. green: Cardinal (#C94F60) vs. Sage (#64A68A)
+- gridlines: Light Grey (#E9E9E9)
+- spines: Grey (#999999)
+
+### Additional rules
+
+- line width: 1pt
+- in-plot annotations: 9pt (generally)
+  - positive improvements should be Palo Alto (#175E54)
+  - negative improvements (slowdown) should be Cardinal (#B83A4B)
+- don't use dotted or dashed lines by default
+  - if there aren't enough colors, extend the color palette rather than introducing different line styles
+- scatter plots with multiple series should use different colors and the same marker shape
+- if lines represent an ordered numerical variable, use a continuous color scale
+- if plotting related secondary metrics (e.g. pass@1 and pass@8), use a lighter version of the primary line color
+- if the x-axis or y-axis is numerical, generally have at least 5 ticks on that axis
+- if a label containing an arrow needs two lines, place the newline immediately after the arrow
+- task identifiers should be capitalized (e.g. "A train", "B eval")
+- neutral or "same" regions should use light grey shading
+- if connecting the endpoints of curves to indicate final performance, use a light grey dashed line with alpha and points, rendered in front of the existing curves
+- if in-plot text is overcrowded, increase the subplot dimensions rather than decreasing the font sizes
+- ensure all in-plot text fits within the plotting area
+- if there is only one subplot, use a title rather than a suptitle
+- don't repeat information from the suptitle in individual subplot titles
+- remove redundant qualifiers from titles
+- render and inspect figures for overlapping text, clipping, and inconsistent formatting after making changes

@@ -44,6 +44,8 @@ If you write a large amount of code (like the first query for a codebase), pleas
     - when submitting jobs, please ensure the jobs log a few steps, just in case they fail
     - usually my account can get ~24-32 low priority GPUs, so please ensure jobs are submitted such that they get those GPUs
     - feel free to submit 1, 4 or 8 GPU jobs to get completed jobs faster. whichever we think will schedule fastest + have shortest wall time
+- note: `miso` has a custom round-robin scheduler so I should be able to get a 1 node job at a time. the scheduler will auto-kill jobs with 0% GPU usage for a few minutes. please use `jag-standard,miso,sphinx,miso-lo,sphinx-lo,jag-lo,sc-loprio`.
+- never impose GPU limits on yourself. i.e., never set a max GPU usage of 24 GPUs when you can get more. always configure to use any amount of any priority compute (incl. low priorty compute)
 
 reference guide to partitions / gpu types:
 
